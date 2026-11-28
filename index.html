@@ -86,6 +86,7 @@ tr.tot td{font-weight:700}
    <label>Ajánlott % (50/50 bázisnál)<input id="cp" type="number" step="any" inputmode="decimal"></label>
    <label>Érlelés (nem kötelező)<input id="cs" placeholder="pl. 2–3 nap"></label>
   </div>
+  <label style="margin-top:8px"><input type="checkbox" id="cso" style="width:auto;display:inline-block;margin:0 8px 0 0"> Solub aroma: a százalékot automatikusan számolja a Solub szabály szerint</label>
   <div class="row"><button class="b" id="cadd">Mentés</button></div>
  </details>
  <div id="alist"></div>
@@ -243,7 +244,7 @@ $('#t3').onclick=()=>{renderAro();show('aro')};
 const AR=[];
 const addA=(b,src,list)=>list.forEach(x=>AR.push({b,n:x[0],p:x[1],s:x[2]||'',src,e:x[3]||''}));
 const EST='Becsült: a márka általános értéke, külön adatot nem találtam.';
-addA('Solub','solubarome.fr',[['Gorilla V2 (banán, kókusz, dohány)','S'],['Melon (sárgadinnye)','S','0–10 nap'],['Pomme verte (zöldalma)','S'],['Pastèque (görögdinnye)','S'],['Tabac RY4','S']]);
+addA('Solub','solubarome.fr',[['Gorilla V2 (banán, kókusz, dohány)','S'],['Melon (sárgadinnye, cantaloupe)','S','0–10 nap'],['Pomme verte (zöldalma, green apple)','S'],['Pastèque (görögdinnye, watermelon)','S'],['Tabac RY4','S']]);
 addA('Big Mouth','aromes-et-liquides.fr',[['Worms Party',10,'1 hét'],['Pear Infusion',10,'1 hét'],['Yeah Dude',10,'1 hónap'],['Viva Mexico',10,'2–3 nap'],['Sour Power',10],['Cherix Big',10],['Ready Steady',10],['Beast',10],['Bubble Trouble',10],['Frozen Grape',10],['Green Euforia',10],['Pineapple Coconut (Retro Juice)',10],['Salted Caramel Popcorn',10],['JUST Black Grape',10,'',EST]]);
 addA('Chill Pill','aromes-et-liquides.fr',[['Truly Energy Drink',15,'2 hét'],['PinaColado',15],['Pure Adrenaline',15,'2–3 nap'],['Fire Brains Fresh',15,'7 nap'],['Radioactive Worms',15],['Mind Blaster Furious Grape',15,'',EST]]);
 addA('Inawera','aromes-et-liquides.fr',[['Mélange de menthes',2,'1–2 nap'],['Classic Menthol',2],['Classic Brun',2,'1 hónap'],['Classic Gold Ducat',3,'1 hónap'],['Latakia',3,'1 hónap','Az oldal 3% és 4% értéket is említ.'],['Maxx Blend',3,'1 hónap'],['Pink Panther',4,'2–3 nap'],['Red Fruit Mint',4],['Ice Apple',4,'2–3 nap'],['Vanille Bourbon',4],['Vanille',1,'2 hét'],['Réglisse',5,'1 hét'],['Ananas',2,'2–3 nap'],['Cerise',3],['Menthe Eucalyptus',1,'1–2 nap']]);
@@ -253,8 +254,14 @@ addA('Cloud Vapor (Kung Fruits)','aromes-et-liquides.fr',[['Sakuran (cseresznye)
 addA('Cloud Niners (Exotic Paradise)','aromes-et-liquides.fr',[['Ruthless Pear',15,'2–3 nap'],['Strawberry Guava',15,'2–3 nap'],['Watermelon Lychee',15,'2–3 nap'],['Kiwi Passion Guava',15],['Mango Papaya',15]]);
 addA('A&L Ultimate','aromes-et-liquides.fr',[['Ragnarok (Ragnaros)',5],['Ragnarok Legend',5],['Ragnarok Primal',5],['Ragnarok Zero',5],['Ragnarok X',8,'2–3 nap','Az oldal 8% és 9% értéket is említ.'],['Shinigami',10,'2–3 nap'],['Shinigami Zero',10,'2–3 nap']]);
 const CM='Közösségi kiindulópont egyedi aromaként, keverékben általában kevesebb.';
-addA('TPA','közösségi fórum',[['Strawberry (Ripe)',10,'',CM],['Green Apple',12,'',CM],['Grape',12,'',CM]]);
-addA('Capella','közösségi fórum',[['White Peach',12,'',CM],['Forest Fruit',15,'',CM],['Vanilla Classic',3,'',CM],['Licorice',4,'',CM]]);
+const DI='Krémes/vajas jegyű aroma: ellenőrizd a diacetilmentességet a gyártó adatlapján. ';
+const T=(n,p,r,d)=>[n,p,'',(r?'Közösségi tartomány: '+r+'%. ':'')+(d?DI:'')];
+const SRC='közösségi fórum (nem hivatalos kezdőértékek)';
+const SO=(n,d)=>[n,'S','',d?DI:''];
+addA('Solub','solubarome.fr, webshopok',[SO('Fraise (eper, strawberry)'),SO('Brugnon (nektarin, nectarine)'),SO('Ananas frais (friss ananász, pineapple)'),SO('Citron (citrom, lemon)'),SO('Goyave (guava)'),SO('Litchi (licsi, lychee)'),SO('Framboise Bleue (kék málna, blue raspberry)'),SO('Viktoria Luise (egzotikus gyümölcsök)'),SO('Concombre (uborka, cucumber)'),SO('Mint Queen (menta)'),SO('Red Succubus (piros gyümölcsök, abszint, édesgyökér)'),SO('Energy Drink (energiaital)'),SO('Anis (ánizs)'),SO('Réglisse (édesgyökér)'),SO('Caramel Réglisse (karamell, édesgyökér)'),SO('Châtaigne (szelídgesztenye)'),SO('Vanille (vanília)',1),SO('Vanilla New Guinea',1),SO('Riz au lait Framboise (málnás rizspuding)',1),SO('Lime Cream (lime, krém)',1),SO('Teddy Bear (mályvacukor, csoki)',1),SO('Bubblegum (rágógumi)'),SO('Candy Milk Vanilla',1),SO('Candy Milk Chocolate',1),SO('Candy Milk Banana',1)]);
+addA('TPA (TFA)',SRC,[T('Absinthe',10),T('Almond Amaretto',5,'5–10'),T('Red Apple',10,'10–15'),T('Apple Pie',10,'10–12'),T('Banana Cream',10,'10–15',1),T('Banana Nut Bread',5,'5–7'),T('Bavarian Cream',5,'5–15',1),T('Black Cherry',5,'5–15'),T('Black Honey Tobacco',3,'3–5'),T('Blackberry',6),T('Blueberry',15),T('Blueberry Extra',10,'10–13'),T('Brandy',5),T('Brown Sugar',15,'15–20'),T('Bubblegum',10),T('Butterscotch',12,'',1),T('Caramel',10,'10–15'),T('Caramel Candy',15,'15–20'),T('Chai Tea',10),T('Cheesecake',5,'5–15',1),T('Cherry Blossom',15),T('Chocolate',10,'10–15'),T('Chocolate Mint',10),T('Cinnamon Red Hots',5,'3–10'),T('Coconut Candy',10),T('Coconut Extra',10),T('Cola Syrup',8),T('Cotton Candy',10,'10–20'),T('County Fair Cotton Candy',5,'5–10'),T('DK Tab 555',3,'3–5'),T('Dragon Fruit',5,'5–12'),T('Double Chocolate (Clear)',10,'10–12'),T('Earl Grey Tea',5),T('French Vanilla',10),T('Graham Cracker',10,'10–15'),T('Grape',12),T('Green Apple',12),T('Gummy Bears',8,'8–10'),T('Hazelnut Praline',5),T('Honey',10),T('Honeysuckle',10,'10–15'),T('Horchata',5),T('Irish Cream',10,'10–12',1),T('Jamaican Rum',12),T('Juicy Fruit',13,'13–15'),T('Juicy Peach',17),T('Key Lime',7),T('Key Lime Pie',12),T('Kahlua and Cream',10,'',1),T('Kiwi Double',5),T('Licorice',10),T('Lime (oil-based)',1,'1–5'),T('Lychee',5,'5–7'),T('Malted Milk',5),T('Mango',13),T('Maple',10),T('Maraschino Cherry',5),T('Marshmallow',5,'5–10'),T('Milk Chocolate',20),T('Mint Candy',12),T('Molasses',2,'2–3'),T('Mt. Dew',10,'10–20'),T('Orange Cream',5,'5–10',1),T('Papaya',10),T('Peach (not juicy)',12,'12–15'),T('Peanut Butter',10,'10–15'),T('Pear',10,'10–15'),T('Peppermint',15),T('Pie Crust',3),T('Pineapple',15),T('Pizza',5),T('Plum',5,'5–10'),T('Pomegranate',7.5,'7,5–14'),T('Popcorn',13,'13–15',1),T('Pumpkin',7),T('Raisin',1,'1–3'),T('Raspberry',10),T('Red Bull',10),T('Ripe Banana',5,'5% alatt'),T('Red Oak',2,'2–3'),T('RY4 Asian',10,'10–15'),T('Strawberry',5,'3–15'),T('Strawberry (Ripe)',10),T('Strawberries & Cream',10,'10–12',1),T('Sweet Cream',5,'5–10',1),T('Sweet Tart',10),T('Tangerine (oil-based)',1,'1–5'),T('Tiramisu',8,'8–15'),T('Toasted Marshmallow',10,'10–15'),T('Toasted Almond',15),T('Tutti Frutti',10,'10–15'),T('Vanilla Bean Ice Cream',4,'4–8',1),T('Vanilla Bourbon',10,'10–15'),T('Vanilla Cupcake',20),T('Vanilla Swirl',10),T('Vanillin',10),T('Violet Candy',10,'10–12'),T('Waffle',20),T('Watermelon',15),T('Whiskey',5,'5–10'),T('White Chocolate',10),T('Wintergreen',10,'10–15'),T('PA Sucralose (édesítő)',2,'2% felett')]);
+addA('Capella','capella-france.com és webshopok, közösségi lista',[['Concord Grape',12,'','Webshopok szerint 10–15% 50/50 bázisnál (más bolt 15–20%-ról indul). Az íze édesebb, mint a sima Capella Grape-é.'],['Grape',10,'','Egy webshop egyedi aromaként 10%-ot ajánl.'],['Blueberry Cinnamon Crumble',5,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Bubblegum',10,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Cappuccino',10,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Chocolate Coconut Almond',10,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Chocolate Fudge Brownie',5,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Cinnamon Coffee Cake',5,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['French Toast',10,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Horchata',5,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Maple (Pancake Syrup)',10,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['New York Cheesecake',10,'',DI+'A lista szerint kezdd ennyivel vagy kevesebbel.'],['Snick-Snack',5,'','A lista szerint kezdd ennyivel vagy kevesebbel.'],['Vanilla Custard',5,'',DI+'A lista szerint kezdd ennyivel vagy kevesebbel.']]);
+addA('FlavourArt',SRC,[T('Barley Malt',2),T('Beer',5),T('Butterscotch',3,'',1),T('Caramel',2),T('Catalan Cream',5,'',1),T('Cherry Black',4),T('Chocolate',2),T('Cinnamon Ceylon',5),T('Cocoa',5),T('Coconut',10),T('Coffee Espresso',2),T('Cookie',10),T('Green Tea',3),T('Forest Fruit',15),T('Hazelnut Toasted',2),T('Hypnotic Mist',5),T('Irish Cream',3,'',1),T('Licorice',4),T('Mad Fruit (Red Bull)',15),T('Oba Oba',12),T('White Peach',12),T('Vanilla Classic',3)]);
 const BR=[
  {b:'Solub',t:'15% 50/50 bázisnál, 20% 30/70-nél, 10% 70/30-nál (a gyártó oldala szerint, több VG = több aroma).',src:'solubarome.fr'},
  {b:'Big Mouth',t:'10% (50 csepp / 10 ml) 50/50 bázisnál. Más aránynál a gyártó szerint igazítsd.',src:'aromes-et-liquides.fr'},
@@ -263,7 +270,7 @@ const BR=[
  {b:'A&L Ultimate',t:'Gazdaságos: Ragnarok (Ragnaros) 5%, Ragnarok X 8%, Shinigami 10% 50/50 bázisnál.',src:'aromes-et-liquides.fr'},
  {b:'Cloud Vapor (Kung Fruits)',t:'Általában 11–12% 50/50 bázisnál (Prism 15%). A Cloud Niners Exotic Paradise aromák 15%.',src:'aromes-et-liquides.fr'},
  {b:'FlavourArt',t:'Általában 1–10%, érdemes 2%-kal kezdeni.',src:'közösségi fórum'},
- {b:'TPA (TFA)',t:'Általában 1–10%, érdemes 5%-kal kezdeni.',src:'közösségi fórum'},
+ {b:'TPA (TFA)',t:'Nagyon eltér arománként: 1–20%, a legtöbb gyümölcsnél 10–15%. A lista a konkrét értékeket tartalmazza, érdemes alacsonyabban kezdeni.',src:'közösségi fórum'},
  {b:'Capella',t:'Általában 5–20%, érdemes 5%-kal kezdeni (egyes aromáknál 2%-ról).',src:'közösségi fórum'},
  {b:'Decadent Vapours',t:'Általában 1–15%.',src:'közösségi fórum'},
  {b:'Mom & Pops',t:'Általában 10–20%.',src:'közösségi fórum'},
@@ -297,9 +304,10 @@ function renderAro(){
     if(CU.length){box.append(el('h2',{style:'font-size:1rem;margin:14px 0 8px'},'Saját aromák'));CU.forEach(a=>box.append(aroCard(a)))}
     box.append(el('div',{class:'mut'},'Írd be egy márka vagy aroma nevét a konkrét aromák kereséséhez.'));return;
   }
-  const hits=CU.concat(AR).filter(a=>norm((a.b||'')+' '+a.n).includes(q)).slice(0,40);
+  const hits=CU.concat(AR).filter(a=>norm((a.b||'')+' '+a.n).includes(q));
   if(!hits.length&&!box.children.length)box.append(el('div',{class:'card mut'},'Nincs találat. Add hozzá saját aromaként, vagy nézd meg az üveg címkéjét.'));
-  hits.forEach(a=>box.append(aroCard(a)));
+  hits.slice(0,60).forEach(a=>box.append(aroCard(a)));
+  if(hits.length>60)box.append(el('div',{class:'mut'},hits.length+' találat, az első 60 látszik. Szűkítsd a keresést.'));
 }
 function addFlavor(a){
   if(S.flavors.length>=8){toast('Legfeljebb 8 aroma adható hozzá');return}
@@ -307,10 +315,10 @@ function addFlavor(a){
   renderFlavors();renderResult();show('mix');toast('Aroma hozzáadva');
 }
 $('#cadd').onclick=()=>{
-  const n=$('#cn').value.trim(),p=parseFloat($('#cp').value);
-  if(!n||!(p>0)||p>100){toast('Add meg a nevet és a százalékot (0–100)');return}
-  CU.unshift({id:Date.now().toString(36),c:true,b:$('#cb').value.trim(),n:n.slice(0,80),p,s:$('#cs').value.trim().slice(0,40),src:'saját',e:''});
-  saveCU();['cb','cn','cp','cs'].forEach(i=>$('#'+i).value='');renderAro();toast('Aroma elmentve');
+  const n=$('#cn').value.trim(),sol=$('#cso').checked,p=sol?'S':parseFloat($('#cp').value);
+  if(!n||(!sol&&(!(p>0)||p>100))){toast('Add meg a nevet és a százalékot (0–100), vagy jelöld be a Solub szabályt');return}
+  CU.unshift({id:Date.now().toString(36),c:true,b:$('#cb').value.trim()||(sol?'Solub':''),n:n.slice(0,80),p,s:$('#cs').value.trim().slice(0,40),src:'saját',e:''});
+  saveCU();['cb','cn','cp','cs'].forEach(i=>$('#'+i).value='');$('#cso').checked=false;renderAro();toast('Aroma elmentve');
 };
 $('#aq').oninput=renderAro;
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
