@@ -78,6 +78,7 @@ tr.tot td{font-weight:700}
 <section id="aro" hidden>
  <div class="card"><h2>Aroma adagolás kereső</h2>
   <label>Márka vagy aroma neve<input id="aq" type="search" placeholder="pl. Big Mouth, Solub, Inawera, görögdinnye"></label>
+  <div class="mut" id="ver" style="margin-top:8px"></div>
   <div class="mut" style="margin-top:8px">Ajánlott százalék 50/50 PG/VG bázisnál. Az adatok webshopok és fórumok alapján gyűjtöttek (2026. november), tájékoztató jellegűek: mindig az üveg címkéje vagy a gyártó oldala a mérvadó.</div></div>
  <details class="card"><summary class="rn" style="cursor:pointer">+ Saját aroma hozzáadása</summary>
   <div class="grid" style="margin-top:10px">
@@ -297,9 +298,16 @@ function aroCard(a){
   }
   c.append(row);return c;
 }
+const APP_V='2026-11-28 v7';
 function renderAro(){
   const q=norm($('#aq').value.trim()),box=$('#alist');box.textContent='';
-  BR.filter(r=>!q||norm(r.b+' '+r.t).includes(q)).forEach(r=>box.append(el('div',{class:'card'},el('div',{class:'rn'},r.b+' (általános szabály)'),el('div',{},r.t),el('div',{class:'mut'},'Forrás: '+r.src))));
+  $('#ver').textContent='Verzió: '+APP_V+' · '+AR.length+' aroma az adatbázisban';
+  BR.filter(r=>!q||norm(r.b+' '+r.t).includes(q)).forEach(r=>{
+    const n=AR.filter(a=>a.b===r.b).length;
+    const c=el('div',{class:'card'},el('div',{class:'rn'},r.b+' (általános szabály)'),el('div',{},r.t),el('div',{class:'mut'},'Forrás: '+r.src));
+    if(n)c.append(el('div',{class:'row'},el('button',{class:'b g',onclick:()=>{$('#aq').value=r.b;renderAro();window.scrollTo(0,0)}},'Aromák megjelenítése ('+n+')')));
+    box.append(c);
+  });
   if(!q){
     if(CU.length){box.append(el('h2',{style:'font-size:1rem;margin:14px 0 8px'},'Saját aromák'));CU.forEach(a=>box.append(aroCard(a)))}
     box.append(el('div',{class:'mut'},'Írd be egy márka vagy aroma nevét a konkrét aromák kereséséhez.'));return;
