@@ -31,6 +31,10 @@ td,th{border:1px solid var(--bd);padding:4px 5px;text-align:center}
 td.g{background:var(--okbg)}td.r{background:var(--badbg);color:var(--bad)}
 .sc{overflow-x:auto}
 button{padding:7px 12px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 0 0}
+.hf-box{margin-top:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.hf-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hf-track{height:9px;background:var(--bd);border-radius:999px;overflow:hidden;margin:8px 0}
+.hf-fill{height:100%;width:0%;transition:width .15s,background-color .15s}
 </style>
 </head>
 <body>
@@ -40,13 +44,13 @@ button{padding:7px 12px;border:0;border-radius:8px;background:var(--ac);color:#f
 <div class="card"><h2>1. Tekercs és huzalhossz</h2>
 <div class="grid"><div>
 <label>Tekercs típusa<select id="ty"><option value="single">Egyszerű (1 szál)</option><option value="par">Párhuzamos (n szál)</option><option value="twist">Csavart (n szál)</option><option value="clap">Clapton</option></select></label>
-<label>Szálak száma (n)<input id="n" type="number" value="2" min="1"></label>
+<label>Szálak száma (n)<input id="n" type="number" value="1" min="1"></label>
 <label>Mag átmérő (mm)<input id="core" type="number" value="2.5" step="0.1"></label>
-<label>Lábak hossza összesen (mm)<input id="lg" type="number" value="20"></label>
+<label>Lábak hossza összesen (mm)<input id="lg" type="number" value="8"></label>
 <label>Üzemi feszültség (V)<input id="sv" type="number" value="3.7" step="0.1"></label>
 <label>Számolás<select id="md"><option value="turns">Menetszámból ellenállás</option><option value="target">Célellenállásból menetszám</option></select></label>
-<label id="ltn">Menetszám<input id="tn" type="number" value="7" step="0.25"></label>
-<label id="ltr">Cél ellenállás (Ω)<input id="tr" type="number" value="1.2" step="0.05"></label>
+<label id="ltn">Menetszám<input id="tn" type="number" value="6" step="0.25"></label>
+<label id="ltr">Cél ellenállás (Ω)<input id="tr" type="number" value="1.0" step="0.05"></label>
 </div><div id="wires"></div></div>
 <div class="res" id="out"></div>
 <div class="mut">Csavart tekercsnél a számolás a szálakat elektromosan párhuzamosnak veszi. Minden érték becslés, tekerés után mérd meg az ellenállást.</div>
@@ -55,19 +59,35 @@ button{padding:7px 12px;border:0;border-radius:8px;background:var(--ac);color:#f
 <div class="card"><h2>2. Biztonságos legkisebb ellenállás</h2>
 <div class="grid"><div>
 <label>Akku legnagyobb feszültsége (V)<input id="bv" type="number" value="4.2" step="0.1"></label>
-<label>Akku folyamatos terhelhetősége (A)<input id="bi" type="number" value="20"></label>
+<label>Akku folyamatos terhelhetősége (A)<input id="bi" type="number" value="25"></label>
 <label>Biztonsági ráhagyás (%)<input id="bm" type="number" value="20"></label>
 </div></div>
 <div class="res" id="bat"></div>
 <div class="mut">Csak a gyártó hitelesen megadott folyamatos (nem csúcs) értékét használd. Mechanikus (szabályozatlan) eszköznél ez a határ döntő.</div>
 </div>
 
-<div class="card"><h2>3. Sweet spot térkép</h2>
+<div class="card"><h2>3. Heat Flux és Sweet Spot (Steam Engine szerint)</h2>
 <div class="grid"><div>
-<label>Cél teljesítmény (W)<input id="sp" type="number" value="15"></label>
-<label>Sáv (± %)<input id="st" type="number" value="15"></label>
+<label>Teljesítmény (W)<input id="sp" type="number" value="13.5" step="0.5" min="1"></label>
+<label>Tekerés menete<select id="hf-sp"><option value="spaced">Hézagos (spaced – tisztább íz)</option><option value="contact">Szoros (contact / micro)</option></select></label>
+<label>Tank profil<select id="hf-tank">
+  <option value="dvarw">Dvarw FL (MTL)</option>
+  <option value="gtr">Taifun GTR (MTL)</option>
+  <option value="brunhilde">Brunhilde MTL (RDTA)</option>
+  <option value="subtank">Subtank Mini (RBA)</option>
+</select></label>
+<label>Sweet Spot sáv (± %)<input id="st" type="number" value="15" min="1" max="60"></label>
 </div></div>
-<div class="mut">A feszültséget az 1. kártyán (Üzemi feszültség) állíthatod.</div>
+<div class="hf-box">
+  <div class="hf-top">
+    <span class="mut">Hőterhelés (az 1. kártya tekerésével):</span>
+    <span id="hf-val" class="big">0 mW/mm²</span>
+  </div>
+  <div class="hf-track"><div id="hf-bar" class="hf-fill"></div></div>
+  <div id="hf-zone" style="font-weight:600"></div>
+  <div id="hf-tank-note" class="mut" style="margin-top:4px"></div>
+</div>
+<div class="mut" style="margin-top:8px">A feszültséget az 1. kártyán (Üzemi feszültség) állíthatod.</div>
 <div class="res" id="sw"></div>
 </div>
 
@@ -96,27 +116,81 @@ function wireBlock(p,title,awg){
   '<label>Egyedi Ω/m<input id="'+p+'o" type="number" step="any" value="" disabled></label>'+
   '<div class="mut" id="'+p+'i"></div></fieldset>';
 }
-$('wires').innerHTML=wireBlock('w','Fő huzal (mag)',28)+'<div id="cw">'+wireBlock('c','Tekerő huzal (Clapton)',36)+'</div>';
+$('wires').innerHTML=wireBlock('w','Fő huzal (mag)',29)+'<div id="cw">'+wireBlock('c','Tekerő huzal (Clapton)',38)+'</div>';
+$('wm').value='ss';
+$('cm').value='ss';
+$('cd').value='0.100';
+$('ca').value='';
+
 function getW(p,dOv){
   const mat=$(p+'m').value,d=dOv||N(p+'d')||0.001;
   const o=mat==='cust'?N(p+'o'):MAT[mat][1]/(Math.PI*d*d/4);
   return {d,o};
 }
+
 function calc(ty,t,core,w,c,n,lg){
   if(ty==='clap'){
     const per=Math.PI*(core+w.d+2*c.d),coil=t*per,wl=coil/c.d*Math.PI*(w.d+c.d);
     const Rc=w.o*coil/1000,Rw=c.o*wl/1000;
-    return {R:1/(1/Rc+1/Rw)+w.o*lg/1000,core:coil+lg,wrap:wl,k:1,width:t*(w.d+2*c.d)};
+    return {R:1/(1/Rc+1/Rw)+w.o*lg/1000,core:coil+lg,wrap:wl,coilLen:coil,k:1,width:t*(w.d+2*c.d)};
   }
-  const k=ty==='single'?1:Math.max(1,Math.round(N('n'))),coil=t*Math.PI*(core+w.d);
-  return {R:w.o*(coil+lg)/1000/k,core:coil+lg,wrap:0,k,width:t*w.d*(ty==='par'?k:(ty==='twist'?0.8*k:1))};
+  const k=ty==='single'?1:Math.max(1,Math.round(N('n')));
+  const coil=t*Math.PI*(core+w.d);
+  return {R:w.o*(coil+lg)/1000/k,core:coil+lg,wrap:0,coilLen:coil,k,width:t*w.d*(ty==='par'?k:(ty==='twist'?0.8*k:1))};
 }
+
+function heatFluxMW(ty,t,core,w,c,watt){
+  const turns=Math.max(0.25,t);
+  const spaced=$('hf-sp').value==='spaced';
+  if(ty==='clap'){
+    const per=Math.PI*(core+w.d+2*c.d);
+    const pitch=spaced?c.d*1.35:c.d;
+    const activeWrapLen=turns*(per/c.d)*Math.hypot(Math.PI*(w.d+c.d),pitch);
+    const area=c.d*Math.PI*activeWrapLen;
+    return (watt*1000)/Math.max(0.5,area);
+  }
+  const k=ty==='single'?1:Math.max(1,Math.round(N('n')));
+  const pitch=spaced?w.d*1.45:w.d*1.05;
+  const turnLen=Math.hypot(Math.PI*(core+w.d),pitch);
+  const activeLenPerWire=turnLen*turns;
+  const factor=ty==='twist'?0.85:1.0;
+  const totalArea=k*(w.d*Math.PI*activeLenPerWire)*factor;
+  return (watt*1000)/Math.max(0.5,totalArea);
+}
+
+function hfMeta(hf){
+  if(hf<110)return{col:'#3b82f6',pct:Math.min(100,(hf/300)*100),txt:'Hűvös (alacsony Heat Flux) – kevésbé melegíti túl a gőzt, emelj a Watton, ha kevés a gőz.'};
+  if(hf<=165)return{col:'#06b6d4',pct:Math.min(100,(hf/300)*100),txt:'Gyümölcsös Sweet Spot (kék/türkiz zóna) – friss, tiszta gyümölcsízekhez ideális.'};
+  if(hf<=225)return{col:'#22c55e',pct:Math.min(100,(hf/300)*100),txt:'Dohányos / krémes Sweet Spot (zöld zóna) – telt, melegebb gőz.'};
+  if(hf<=270)return{col:'#f59e0b',pct:Math.min(100,(hf/300)*100),txt:'Magas hőterhelés – szűk MTL-ben meleg gőzt ad, csak szellősebb beállításhoz.'};
+  return{col:'#ef4444',pct:100,txt:'Túl magas Heat Flux – vattaégés vagy csípős gőz esélye, csökkentsd a Wattot!'};
+}
+
+const TANK_NOTES={
+  dvarw:'Dvarw FL: szűk kamra, gyorsan melegszik – 110–180 mW/mm² között (11–14 W) a legkiegyensúlyozottabb.',
+  gtr:'Taifun GTR: tiszta ízvisszaadás – gyümölcsnek ~120–160, RY4/dohánynak ~170–220 mW/mm².',
+  brunhilde:'Brunhilde MTL: felső kazántér (RDTA) közvetlenül a szipka alatt – 130–210 mW/mm² körül figyelj a gőzhőmérsékletre.',
+  subtank:'Subtank Mini: szellősebb RBA tér – bírja a magasabb hőterhelést (160–240 mW/mm², 16–20 W).'
+};
+
 function rsafe(){return N('bv')/(Math.max(0.1,N('bi'))*(1-N('bm')/100));}
 const f2=x=>x.toFixed(2);
 
 function batt(){
   const rs=rsafe();
   $('bat').innerHTML='Legkisebb biztonságos ellenállás: <span class="big">'+f2(rs)+' Ω</span><br><span class="mut">Számítás: '+N('bv')+' V / ('+N('bi')+' A × '+(1-N('bm')/100).toFixed(2)+'). Határ ráhagyás nélkül: '+f2(N('bv')/Math.max(0.1,N('bi')))+' Ω.</span>';
+}
+
+function renderHF(ty,turns,core,w,c){
+  const watt=Math.max(0.5,N('sp'));
+  const hf=heatFluxMW(ty,turns,core,w,c,watt);
+  const m=hfMeta(hf);
+  $('hf-val').textContent=Math.round(hf)+' mW/mm²';
+  $('hf-val').style.color=m.col;
+  $('hf-bar').style.width=m.pct+'%';
+  $('hf-bar').style.backgroundColor=m.col;
+  $('hf-zone').textContent=m.txt;
+  $('hf-tank-note').textContent=TANK_NOTES[$('hf-tank').value]||'';
 }
 
 function run(){
@@ -136,7 +210,10 @@ function run(){
   if(tm){t=N('tn');res=f(t);}
   else{
     const tr=N('tr');let lo=0.25,hi=400;
-    if(f(lo).R>tr){$('out').innerHTML='<span class="bad">A cél ellenállás kisebb, mint a lábak és a legkisebb tekercs. Csökkentsd a lábakat, vagy válassz vékonyabb drótot.</span>';sweet();return;}
+    if(f(lo).R>tr){
+      $('out').innerHTML='<span class="bad">A cél ellenállás kisebb, mint a lábak és a legkisebb tekercs. Csökkentsd a lábakat, vagy válassz vékonyabb drótot.</span>';
+      renderHF(ty,N('tn')||6,core,w,c);sweet();return;
+    }
     for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m).R<tr?lo=m:hi=m;}
     t=(lo+hi)/2;res=f(t);
     const tq=Math.round(t*4)/4;
@@ -149,29 +226,31 @@ function run(){
   html+=res.R<rs?'<span class="bad">⚠ Veszélyes: az ellenállás a biztonságos határ ('+f2(rs)+' Ω) alatt van.</span>':'<span class="ok">✓ A biztonságos határ ('+f2(rs)+' Ω) felett van.</span>';
   html+='<br><span class="mut">'+V+' V-on: '+I.toFixed(1)+' A, '+(V*I).toFixed(1)+' W</span>';
   $('out').innerHTML=html;
+  renderHF(ty,t,core,w,c);
   sweet();
 }
 
 function sweet(){
   const ty=$('ty').value,core=N('core'),lg=N('lg');
   const c=getW('c'),mat=$('wm').value,wo=N('wo');
-  const P=N('sp'),V=N('sv'),tol=N('st')/100,tg=V*V/Math.max(P,0.1),rs=rsafe();
-  const gs=[24,26,28,30,32,34,36],ts=[];for(let i=3;i<=14;i++)ts.push(i);
-  let h='<div class="sc"><table><tr><th>AWG \\ menet</th>'+ts.map(x=>'<th>'+x+'</th>').join('')+'</tr>',best=[];
+  const P=Math.max(0.1,N('sp')),V=N('sv'),tol=N('st')/100,tg=V*V/P,rs=rsafe();
+  const gs=[24,26,28,29,30,32,34,36],ts=[];for(let i=3;i<=14;i++)ts.push(i);
+  let h='<div class="sc"><table><tr><th>AWG \ menet</th>'+ts.map(x=>'<th>'+x+'</th>').join('')+'</tr>',best=[];
   gs.forEach(a=>{
     const d=awgD(a),w={d,o:mat==='cust'?wo:MAT[mat][1]/(Math.PI*d*d/4)};
     h+='<tr><th>'+a+'</th>';
     ts.forEach(t=>{
       const R=calc(ty,t,core,w,c,0,lg).R,cls=R<rs?'r':(Math.abs(R-tg)<=tg*tol?'g':'');
-      if(cls==='g')best.push({a,t,R});
-      h+='<td class="'+cls+'" title="'+(V/R).toFixed(1)+' A, '+(V*V/R).toFixed(1)+' W">'+f2(R)+'</td>';
+      const hf=heatFluxMW(ty,t,core,w,c,P);
+      if(cls==='g')best.push({a,t,R,hf});
+      h+='<td class="'+cls+'" title="'+(V/R).toFixed(1)+' A, '+(V*V/R).toFixed(1)+' W, '+Math.round(hf)+' mW/mm²">'+f2(R)+'</td>';
     });h+='</tr>';
   });
   h+='</table></div>';
   best.sort((x,y)=>Math.abs(x.R-tg)-Math.abs(y.R-tg));
-  h='Cél: <b>'+f2(tg)+' Ω</b> ('+P+' W, '+V+' V). <span class="mut">Zöld: a sávon belül. Piros: a biztonságos határ alatt. Ráhúzva az áram és a teljesítmény látszik.</span>'+h;
+  h='Cél: <b>'+f2(tg)+' Ω</b> ('+P+' W, '+V+' V). <span class="mut">Zöld: a sávon belül. Piros: a biztonságos határ alatt. Ráhúzva az áram, a teljesítmény és a Heat Flux látszik.</span>'+h;
   h+='<div style="margin-top:8px"><b>Legjobb találatok</b> (a fő huzal anyagával és a tekercs típusával):<br>'+
-    (best.slice(0,6).map(b=>b.a+' AWG, '+b.t+' menet → '+f2(b.R)+' Ω, '+(V/b.R).toFixed(1)+' A, '+(V*V/b.R).toFixed(1)+' W').join('<br>')||'<span class="mut">Nincs találat a sávban, bővítsd a sávot, vagy válts anyagot, magot, típust.</span>')+'</div>';
+    (best.slice(0,6).map(b=>b.a+' AWG, '+b.t+' menet → '+f2(b.R)+' Ω, '+(V/b.R).toFixed(1)+' A, '+(V*V/b.R).toFixed(1)+' W ('+Math.round(b.hf)+' mW/mm²)').join('<br>')||'<span class="mut">Nincs találat a sávban, bővítsd a sávot, vagy válts anyagot, magot, típust.</span>')+'</div>';
   $('sw').innerHTML=h;
 }
 
