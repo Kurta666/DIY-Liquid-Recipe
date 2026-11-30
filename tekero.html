@@ -11,101 +11,202 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#f6f6f4;--fg:#1d1d1b;--card:#fff;--bd:#d8d8d2;--ac:#c2410c;--mut:#6b6b66;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecece8;--card:#222220;--bd:#3a3a36;--ac:#fb923c;--mut:#9a9a92;--ok:#4ade80;--bad:#f87171;--okbg:#14532d;--badbg:#7f1d1d}}
+:root{--bg:#f6f6f4;--fg:#1d1d1b;--card:#fff;--bd:#d8d8d2;--ac:#c2410c;--acx:#fff;--mut:#6b6b66;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecece8;--card:#222220;--bd:#3a3a36;--ac:#fb923c;--acx:#161615;--mut:#9a9a92;--ok:#4ade80;--bad:#f87171;--okbg:#14532d;--badbg:#7f1d1d}}
 *{box-sizing:border-box}
-body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:14px;max-width:960px;margin:auto}
-h1{font-size:20px;margin:4px 0 12px}h2{font-size:16px;margin:0 0 10px}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);padding:14px;max-width:960px;margin:auto}
+h1{font-size:20px;margin:4px 0 10px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:10px 0 6px}
 a.nav{display:inline-block;color:var(--ac);text-decoration:none;font-weight:600;margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-weight:600;cursor:pointer;margin:0}
+.tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 18px}
 label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
-input,select{width:120px;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+input,select,textarea{width:135px;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+textarea{width:100%;min-height:64px;resize:vertical}
 input:disabled{opacity:.45}
-fieldset{border:1px solid var(--bd);border-radius:8px;margin:8px 0;padding:2px 10px 6px}
+fieldset{border:1px solid var(--bd);border-radius:8px;margin:8px 0;padding:4px 10px 8px}
 legend{color:var(--mut);font-size:12px;padding:0 4px}
 .res{margin-top:10px;line-height:1.6}.big{font-size:22px;font-weight:700}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut);font-size:13px}
 table{border-collapse:collapse;font-size:13px;width:100%}
-td,th{border:1px solid var(--bd);padding:4px 5px;text-align:center}
+td,th{border:1px solid var(--bd);padding:5px 6px;text-align:center}
 td.g{background:var(--okbg)}td.r{background:var(--badbg);color:var(--bad)}
 .sc{overflow-x:auto}
-button{padding:7px 12px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 0 0}
+button.act{padding:7px 12px;border:0;border-radius:8px;background:var(--ac);color:var(--acx);font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 0 0}
+button.sec{padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-weight:600;cursor:pointer;margin:3px 4px 3px 0}
+button.sec.on{border-color:var(--ac);color:var(--ac)}
+button.mini{padding:4px 8px;font-size:12px;border-radius:6px;margin:2px 2px 2px 0}
 .hf-box{margin-top:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
 .hf-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .hf-track{height:9px;background:var(--bd);border-radius:999px;overflow:hidden;margin:8px 0}
 .hf-fill{height:100%;width:0%;transition:width .15s,background-color .15s}
+.chip-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.tank-item{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--bg)}
+.row-flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--bd)}
 </style>
 </head>
 <body>
 <a class="nav" href="./">← E-liquid keverő</a>
 <h1>Tekerő segéd</h1>
 
-<div class="card"><h2>1. Tekercs és huzalhossz</h2>
-<div class="grid"><div>
-<label>Tekercs típusa<select id="ty"><option value="single">Egyszerű (1 szál)</option><option value="par">Párhuzamos (n szál)</option><option value="twist">Csavart (n szál)</option><option value="clap">Clapton</option></select></label>
-<label>Szálak száma (n)<input id="n" type="number" value="1" min="1"></label>
-<label>Mag átmérő (mm)<input id="core" type="number" value="2.5" step="0.1"></label>
-<label>Lábak hossza összesen (mm)<input id="lg" type="number" value="8"></label>
-<label>Üzemi feszültség (V)<input id="sv" type="number" value="3.7" step="0.1"></label>
-<label>Számolás<select id="md"><option value="turns">Menetszámból ellenállás</option><option value="target">Célellenállásból menetszám</option></select></label>
-<label id="ltn">Menetszám<input id="tn" type="number" value="6" step="0.25"></label>
-<label id="ltr">Cél ellenállás (Ω)<input id="tr" type="number" value="1.0" step="0.05"></label>
-</div><div id="wires"></div></div>
-<div class="res" id="out"></div>
-<div class="mut">Csavart tekercsnél a számolás a szálakat elektromosan párhuzamosnak veszi. Minden érték becslés, tekerés után mérd meg az ellenállást.</div>
+<div class="tabs" role="tablist">
+  <button id="tab-build" class="on" role="tab">1. Tekercs &amp; Heat Flux</button>
+  <button id="tab-map" role="tab">2. Sweet Spot térkép</button>
+  <button id="tab-tanks" role="tab">3. Tankjaim &amp; Napló</button>
+  <button id="tab-bat" role="tab">4. Akku &amp; Ohm</button>
 </div>
 
-<div class="card"><h2>2. Biztonságos legkisebb ellenállás</h2>
-<div class="grid"><div>
-<label>Akku legnagyobb feszültsége (V)<input id="bv" type="number" value="4.2" step="0.1"></label>
-<label>Akku folyamatos terhelhetősége (A)<input id="bi" type="number" value="25"></label>
-<label>Biztonsági ráhagyás (%)<input id="bm" type="number" value="20"></label>
-</div></div>
-<div class="res" id="bat"></div>
-<div class="mut">Csak a gyártó hitelesen megadott folyamatos (nem csúcs) értékét használd. Mechanikus (szabályozatlan) eszköznél ez a határ döntő.</div>
-</div>
-
-<div class="card"><h2>3. Heat Flux és Sweet Spot (Steam Engine szerint)</h2>
-<div class="grid"><div>
-<label>Teljesítmény (W)<input id="sp" type="number" value="13.5" step="0.5" min="1"></label>
-<label>Tekerés menete<select id="hf-sp"><option value="spaced">Hézagos (spaced – tisztább íz)</option><option value="contact">Szoros (contact / micro)</option></select></label>
-<label>Tank profil<select id="hf-tank">
-  <option value="dvarw">Dvarw FL (MTL)</option>
-  <option value="gtr">Taifun GTR (MTL)</option>
-  <option value="brunhilde">Brunhilde MTL (RDTA)</option>
-  <option value="subtank">Subtank Mini (RBA)</option>
-</select></label>
-<label>Sweet Spot sáv (± %)<input id="st" type="number" value="15" min="1" max="60"></label>
-</div></div>
-<div class="hf-box">
-  <div class="hf-top">
-    <span class="mut">Hőterhelés (az 1. kártya tekerésével):</span>
-    <span id="hf-val" class="big">0 mW/mm²</span>
+<!-- FÜL 1: TEKERCS & HEAT FLUX -->
+<section id="pane-build">
+  <div class="card">
+    <h2>Huzalkészletem (1 kattintásos betöltés)</h2>
+    <div class="mut" style="margin-bottom:6px">Kattints a huzalodra az 1. kártya beállításához (50/50 bázis, 0–3 mg MTL/RDL fókusz):</div>
+    <div class="chip-row" id="wire-presets"></div>
   </div>
-  <div class="hf-track"><div id="hf-bar" class="hf-fill"></div></div>
-  <div id="hf-zone" style="font-weight:600"></div>
-  <div id="hf-tank-note" class="mut" style="margin-top:4px"></div>
-</div>
-<div class="mut" style="margin-top:8px">A feszültséget az 1. kártyán (Üzemi feszültség) állíthatod.</div>
-<div class="res" id="sw"></div>
-</div>
 
-<div class="card"><h2>4. Ohm törvénye</h2>
-<div class="grid"><div>
-<label>Feszültség (V)<input id="ov" type="number" step="any"></label>
-<label>Áram (A)<input id="oi" type="number" step="any"></label>
-<label>Ellenállás (Ω)<input id="or" type="number" step="any"></label>
-<label>Teljesítmény (W)<input id="op" type="number" step="any"></label>
-</div></div>
-<button id="ocalc">Számol (2 érték kell)</button><button id="oclr">Töröl</button>
-<div class="res mut" id="omsg"></div>
-</div>
+  <div class="card">
+    <h2>Tekercs és huzalhossz</h2>
+    <div class="grid">
+      <div>
+        <label>Tekercs típusa<select id="ty"><option value="single">Egyszerű (1 szál)</option><option value="par">Párhuzamos (n szál)</option><option value="twist">Csavart (n szál)</option><option value="clap">Clapton / Fused Clapton</option></select></label>
+        <label>Szálak száma (n)<input id="n" type="number" value="1" min="1"></label>
+        <label>Mag átmérő (mm)<input id="core" type="number" value="2.5" step="0.1"></label>
+        <label>Lábak hossza összesen (mm)<input id="lg" type="number" value="8"></label>
+        <label>Üzemi feszültség (V)<input id="sv" type="number" value="3.7" step="0.1"></label>
+        <label>Számolás<select id="md"><option value="turns">Menetszámból ellenállás</option><option value="target">Célellenállásból menetszám</option></select></label>
+        <label id="ltn">Menetszám<input id="tn" type="number" value="6" step="0.25"></label>
+        <label id="ltr">Cél ellenállás (Ω)<input id="tr" type="number" value="1.0" step="0.05"></label>
+      </div>
+      <div id="wires"></div>
+    </div>
+    <div class="res" id="out"></div>
+    <div class="mut">Csavart tekercsnél a számolás a szálakat elektromosan párhuzamosnak veszi. Minden érték becslés, tekerés után mérd meg az ellenállást.</div>
+  </div>
+
+  <div class="card">
+    <h2>Heat Flux (Hőterhelés – Steam Engine szerint)</h2>
+    <div class="grid">
+      <div>
+        <label>Teljesítmény (W)<input id="sp" type="number" value="13.5" step="0.5" min="1"></label>
+        <label>Tekerés menete<select id="hf-sp"><option value="spaced">Hézagos (spaced – tisztább íz)</option><option value="contact">Szoros (contact / micro)</option></select></label>
+      </div>
+      <div>
+        <label>Tank profil<select id="hf-tank"></select></label>
+        <label>Ízvilág cél<select id="hf-flavor"><option value="fruit">Gyümölcs (hűvösebb, friss)</option><option value="tobacco">Dohány / RY4 / krém (melegebb)</option><option value="balanced">Vegyes / kiegyensúlyozott</option></select></label>
+      </div>
+    </div>
+    <div class="hf-box">
+      <div class="hf-top">
+        <span class="mut">Aktuális hőterhelés (50/50 alap, 0–3 mg):</span>
+        <span id="hf-val" class="big">0 mW/mm²</span>
+      </div>
+      <div class="hf-track"><div id="hf-bar" class="hf-fill"></div></div>
+      <div id="hf-zone" style="font-weight:600"></div>
+      <div id="hf-tank-note" class="mut" style="margin-top:4px"></div>
+    </div>
+    <div class="row-flex" style="margin-top:10px">
+      <button class="act" id="save-to-tank-btn">Mentés aktív tankba →</button>
+      <span class="mut" id="save-tank-msg"></span>
+    </div>
+  </div>
+</section>
+
+<!-- FÜL 2: SWEET SPOT TÉRKÉP -->
+<section id="pane-map" hidden>
+  <div class="card">
+    <h2>Sweet Spot térkép (AWG × menet)</h2>
+    <div class="grid">
+      <div>
+        <label>Sweet Spot sáv (± %)<input id="st" type="number" value="15" min="1" max="60"></label>
+      </div>
+      <div>
+        <div class="mut" id="map-ctx"></div>
+      </div>
+    </div>
+    <div class="res" id="sw"></div>
+  </div>
+</section>
+
+<!-- FÜL 3: TANKJAIM & NAPLÓ -->
+<section id="pane-tanks" hidden>
+  <div class="card">
+    <h2>Tankjaim – ajánlások (50/50 alap, 0–3 mg) &amp; Aktív tekerés-napló</h2>
+    <div class="mut" style="margin-bottom:8px">Fórumos és gyártói bevált gyakorlatok alapján összeállított ajánlások a meglévő és tervezett tankjaidhoz, saját tekerés-naplóval:</div>
+    <div id="tank-cards"></div>
+  </div>
+</section>
+
+<!-- FÜL 4: AKKU & OHM -->
+<section id="pane-bat" hidden>
+  <div class="card">
+    <h2>Biztonságos legkisebb ellenállás</h2>
+    <div class="grid">
+      <div>
+        <label>Akku legnagyobb feszültsége (V)<input id="bv" type="number" value="4.2" step="0.1"></label>
+        <label>Akku folyamatos terhelhetősége (A)<input id="bi" type="number" value="25"></label>
+        <label>Biztonsági ráhagyás (%)<input id="bm" type="number" value="20"></label>
+      </div>
+    </div>
+    <div class="res" id="bat"></div>
+    <div class="mut">Csak a gyártó hitelesen megadott folyamatos (nem csúcs) értékét használd. Mechanikus (szabályozatlan) eszköznél ez a határ döntő.</div>
+  </div>
+
+  <div class="card">
+    <h2>Ohm törvénye</h2>
+    <div class="grid">
+      <div>
+        <label>Feszültség (V)<input id="ov" type="number" step="any"></label>
+        <label>Áram (A)<input id="oi" type="number" step="any"></label>
+        <label>Ellenállás (Ω)<input id="or" type="number" step="any"></label>
+        <label>Teljesítmény (W)<input id="op" type="number" step="any"></label>
+      </div>
+    </div>
+    <button class="act" id="ocalc">Számol (2 érték kell)</button>
+    <button class="sec" id="oclr">Töröl</button>
+    <div class="res mut" id="omsg"></div>
+  </div>
+</section>
 
 <script>
-const $=id=>document.getElementById(id),N=id=>parseFloat($(id).value)||0;
+const $=id=>document.getElementById(id), N=id=>parseFloat($(id).value)||0;
 const MAT={ka:['Kanthal A1',1.45],nc:['NiChrome 80',1.09],ss:['SS316L',0.74],ni:['Nikkel Ni200',0.096],ti:['Titán gr.1',0.55],cust:['Egyedi (Ω/m)',0]};
 const awgD=a=>0.127*Math.pow(92,(36-a)/39);
+const f2=x=>x.toFixed(2);
+
+const PRESETS=[
+  {label:'SS316L 0.25',ty:'single',mat:'ss',d:0.25,core:2.5,turns:6.5,w:12.0,sp:'spaced'},
+  {label:'SS316L 0.30',ty:'single',mat:'ss',d:0.30,core:2.5,turns:6.5,w:13.0,sp:'spaced'},
+  {label:'Ni80 0.30',ty:'single',mat:'nc',d:0.30,core:2.5,turns:6.0,w:13.0,sp:'spaced'},
+  {label:'Kanthal A1 0.30',ty:'single',mat:'ka',d:0.30,core:2.5,turns:6.0,w:13.5,sp:'spaced'},
+  {label:'SS316L 0.39',ty:'single',mat:'ss',d:0.39,core:2.5,turns:6.0,w:16.0,sp:'contact'},
+  {label:'Ni80 0.40',ty:'single',mat:'nc',d:0.40,core:2.5,turns:6.0,w:16.5,sp:'contact'},
+  {label:'Clapton 0.32×0.1',ty:'clap',mat:'ss',d:0.32,cd:0.10,core:2.5,turns:5.0,w:15.0,sp:'contact'},
+  {label:'Hellvape MTL FC ~1Ω',ty:'clap',mat:'nc',d:0.30,cd:0.10,core:2.5,turns:5.5,w:14.5,sp:'contact'}
+];
+
+const TANKS=[
+  {id:'dvarw',name:'Dvarw MTL FL 24 mm (klón)',status:'Meglévő',mode:'MTL (11–14 W)',
+   rec:'2.5 mm mag · 0.25–0.30 mm SS316L / Ni80 / Kanthal A1 · 6–7 menet. Gyümölcsnek hűvösebb (~11.5–13 W), RY4/dohánynak picit melegebb (~13–14.5 W). Vattát csak lazán fektesd a csatornákra.'},
+  {id:'gtr',name:'Taifun GTR (klón)',status:'Meglévő',mode:'MTL (12–16 W)',
+   rec:'2.5 mm mag · 0.30 mm SS316L/Ni80 (6–7 menet) vagy Clapton 0.32×0.1 (5 menet, ~14–15.5 W). Tekerést tartsd közel a légnyíláshoz, egyenletes vattázással.'},
+  {id:'brunhilde',name:'Brunhilde MTL RTA (eredeti)',status:'Meglévő',mode:'MTL / RDL (12.5–17 W)',
+   rec:'2.5 mm mag · gyümölcsnek 0.30 mm SS316L (13–14.5 W) vagy Clapton 0.32×0.1 (14.5–15.5 W); RY4/dohánynak 0.39 SS316L / 0.40 Ni80 (15–17 W). Vatta végeit lazítsd fel az acélsodronyokon.'},
+  {id:'subtank',name:'Subtank Mini (eredeti & klón – RBA)',status:'Meglévő',mode:'RDL / Laza MTL (15–20 W)',
+   rec:'2.5 mm mag · 0.39 SS316L, 0.40 Ni80 vagy MTL Fused Clapton (~16–19 W). Szűkebb 12–15 W-os MTL-hez légáramlás-szűkítés javasolt.'},
+  {id:'bellus',name:'UD Bellus (eredeti)',status:'Meglévő',mode:'Dual / Kísérleti (óvatos vatta)',
+   rec:'2.5 mm mag · azonos páros tekerések, jól kifésült/vékonyított vattavégekkel, hogy ne fojtsa le a 50/50-es liquid utánpótlását.'},
+  {id:'rabbit',name:'Hellvape Dead Rabbit MTL',status:'Tervezett',mode:'MTL (állítható légbetét)',
+   rec:'2.5 mm mag · egyszerű 0.25–0.30 mm huzal vagy finom MTL Clapton (~12–16 W), légbetéthez igazított, nem túl tömött vattával.'},
+  {id:'ares',name:'Innokin Ares MTL',status:'Tervezett',mode:'MTL (12–17 W)',
+   rec:'2.5 mm mag · 6–7 hézagos menet 0.25–0.30 mm huzalból, ügyelve a lábak harangtól való távolságára.'},
+  {id:'bishop',name:'Bishop MTL RTA',status:'Tervezett',mode:'MTL (11–15 W)',
+   rec:'2.0–2.5 mm mag · hézagos egyszerű huzal (0.25–0.30 mm SS316L/Kanthal), pontosan a lécsatornákra igazított vattával.'}
+];
 
 function wireBlock(p,title,awg){
   const mats=Object.entries(MAT).map(([k,m])=>'<option value="'+k+'">'+m[0]+'</option>').join('');
@@ -116,143 +217,199 @@ function wireBlock(p,title,awg){
   '<label>Egyedi Ω/m<input id="'+p+'o" type="number" step="any" value="" disabled></label>'+
   '<div class="mut" id="'+p+'i"></div></fieldset>';
 }
+
 $('wires').innerHTML=wireBlock('w','Fő huzal (mag)',29)+'<div id="cw">'+wireBlock('c','Tekerő huzal (Clapton)',38)+'</div>';
-$('wm').value='ss';
-$('cm').value='ss';
-$('cd').value='0.100';
-$('ca').value='';
+$('wm').value='ss'; $('cm').value='ss'; $('cd').value='0.100'; $('ca').value='';
+$('hf-tank').innerHTML=TANKS.map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join('');
+
+function renderPresets(){
+  $('wire-presets').innerHTML='';
+  PRESETS.forEach(pr=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='sec'; b.textContent=pr.label;
+    b.onclick=()=>{
+      $('ty').value=pr.ty; $('wm').value=pr.mat; $('wa').value=''; $('wd').value=pr.d.toFixed(3);
+      $('core').value=pr.core; $('md').value='turns'; $('tn').value=pr.turns; $('sp').value=pr.w; $('hf-sp').value=pr.sp;
+      if(pr.cd){$('cm').value=pr.mat; $('ca').value=''; $('cd').value=pr.cd.toFixed(3);}
+      run();
+    };
+    $('wire-presets').appendChild(b);
+  });
+}
 
 function getW(p,dOv){
-  const mat=$(p+'m').value,d=dOv||N(p+'d')||0.001;
+  const mat=$(p+'m').value, d=dOv||N(p+'d')||0.001;
   const o=mat==='cust'?N(p+'o'):MAT[mat][1]/(Math.PI*d*d/4);
   return {d,o};
 }
 
 function calc(ty,t,core,w,c,n,lg){
   if(ty==='clap'){
-    const per=Math.PI*(core+w.d+2*c.d),coil=t*per,wl=coil/c.d*Math.PI*(w.d+c.d);
-    const Rc=w.o*coil/1000,Rw=c.o*wl/1000;
-    return {R:1/(1/Rc+1/Rw)+w.o*lg/1000,core:coil+lg,wrap:wl,coilLen:coil,k:1,width:t*(w.d+2*c.d)};
+    const per=Math.PI*(core+w.d+2*c.d), coil=t*per, wl=coil/c.d*Math.PI*(w.d+c.d);
+    const Rc=w.o*coil/1000, Rw=c.o*wl/1000;
+    return {R:1/(1/Rc+1/Rw)+w.o*lg/1000, core:coil+lg, wrap:wl, k:1, width:t*(w.d+2*c.d)};
   }
-  const k=ty==='single'?1:Math.max(1,Math.round(N('n')));
-  const coil=t*Math.PI*(core+w.d);
-  return {R:w.o*(coil+lg)/1000/k,core:coil+lg,wrap:0,coilLen:coil,k,width:t*w.d*(ty==='par'?k:(ty==='twist'?0.8*k:1))};
+  const k=ty==='single'?1:Math.max(1,Math.round(N('n'))), coil=t*Math.PI*(core+w.d);
+  return {R:w.o*(coil+lg)/1000/k, core:coil+lg, wrap:0, k, width:t*w.d*(ty==='par'?k:(ty==='twist'?0.8*k:1))};
 }
 
 function heatFluxMW(ty,t,core,w,c,watt){
-  const turns=Math.max(0.25,t);
-  const spaced=$('hf-sp').value==='spaced';
+  const turns=Math.max(0.25,t), spaced=$('hf-sp').value==='spaced';
   if(ty==='clap'){
     const per=Math.PI*(core+w.d+2*c.d);
     const pitch=spaced?c.d*1.35:c.d;
     const activeWrapLen=turns*(per/c.d)*Math.hypot(Math.PI*(w.d+c.d),pitch);
-    const area=c.d*Math.PI*activeWrapLen;
-    return (watt*1000)/Math.max(0.5,area);
+    return (watt*1000)/Math.max(0.5,c.d*Math.PI*activeWrapLen);
   }
   const k=ty==='single'?1:Math.max(1,Math.round(N('n')));
   const pitch=spaced?w.d*1.45:w.d*1.05;
   const turnLen=Math.hypot(Math.PI*(core+w.d),pitch);
-  const activeLenPerWire=turnLen*turns;
   const factor=ty==='twist'?0.85:1.0;
-  const totalArea=k*(w.d*Math.PI*activeLenPerWire)*factor;
-  return (watt*1000)/Math.max(0.5,totalArea);
+  return (watt*1000)/Math.max(0.5,k*(w.d*Math.PI*turnLen*turns)*factor);
 }
 
-function hfMeta(hf){
-  if(hf<110)return{col:'#3b82f6',pct:Math.min(100,(hf/300)*100),txt:'Hűvös (alacsony Heat Flux) – kevésbé melegíti túl a gőzt, emelj a Watton, ha kevés a gőz.'};
-  if(hf<=165)return{col:'#06b6d4',pct:Math.min(100,(hf/300)*100),txt:'Gyümölcsös Sweet Spot (kék/türkiz zóna) – friss, tiszta gyümölcsízekhez ideális.'};
-  if(hf<=225)return{col:'#22c55e',pct:Math.min(100,(hf/300)*100),txt:'Dohányos / krémes Sweet Spot (zöld zóna) – telt, melegebb gőz.'};
-  if(hf<=270)return{col:'#f59e0b',pct:Math.min(100,(hf/300)*100),txt:'Magas hőterhelés – szűk MTL-ben meleg gőzt ad, csak szellősebb beállításhoz.'};
-  return{col:'#ef4444',pct:100,txt:'Túl magas Heat Flux – vattaégés vagy csípős gőz esélye, csökkentsd a Wattot!'};
+function hfMeta(hf,flavor){
+  const basePct=Math.min(100,(hf/300)*100);
+  if(hf<110)return{col:'#3b82f6',pct:basePct,txt:'Hűvös gőz – 50/50 mellett kíméletes; ha gyenge a gőz, emelj 0.5–1 W-ot.'};
+  if(hf<=165)return{col:'#06b6d4',pct:basePct,txt:flavor==='fruit'?'Ideális gyümölcsös Sweet Spot (50/50, 0–3 mg) – friss, tiszta íz.':'Hűvösebb/frissebb tartomány – gyümölcsökhöz kiváló, dohányhoz picit melegíthetsz.'};
+  if(hf<=225)return{col:'#22c55e',pct:basePct,txt:flavor==='tobacco'?'Ideális dohányos / RY4 / krémes Sweet Spot – telt, meleg gőz.':'Kiegyensúlyozott / teltebb tartomány – melegebb gőz, figyeld a szűk MTL vattát.'};
+  if(hf<=270)return{col:'#f59e0b',pct:basePct,txt:'Magasabb hőterhelés – szellősebb beállításban vagy RDL-ben oké, szűk MTL-ben meleg.'};
+  return{col:'#ef4444',pct:100,txt:'Túl magas Heat Flux – vattaégés vagy csípős gőz veszélye, csökkentsd a Wattot!'};
 }
-
-const TANK_NOTES={
-  dvarw:'Dvarw FL: szűk kamra, gyorsan melegszik – 110–180 mW/mm² között (11–14 W) a legkiegyensúlyozottabb.',
-  gtr:'Taifun GTR: tiszta ízvisszaadás – gyümölcsnek ~120–160, RY4/dohánynak ~170–220 mW/mm².',
-  brunhilde:'Brunhilde MTL: felső kazántér (RDTA) közvetlenül a szipka alatt – 130–210 mW/mm² körül figyelj a gőzhőmérsékletre.',
-  subtank:'Subtank Mini: szellősebb RBA tér – bírja a magasabb hőterhelést (160–240 mW/mm², 16–20 W).'
-};
 
 function rsafe(){return N('bv')/(Math.max(0.1,N('bi'))*(1-N('bm')/100));}
-const f2=x=>x.toFixed(2);
 
 function batt(){
   const rs=rsafe();
   $('bat').innerHTML='Legkisebb biztonságos ellenállás: <span class="big">'+f2(rs)+' Ω</span><br><span class="mut">Számítás: '+N('bv')+' V / ('+N('bi')+' A × '+(1-N('bm')/100).toFixed(2)+'). Határ ráhagyás nélkül: '+f2(N('bv')/Math.max(0.1,N('bi')))+' Ω.</span>';
 }
 
-function renderHF(ty,turns,core,w,c){
-  const watt=Math.max(0.5,N('sp'));
-  const hf=heatFluxMW(ty,turns,core,w,c,watt);
-  const m=hfMeta(hf);
+let lastBuildSummary='';
+
+function renderHF(ty,turns,core,w,c,R){
+  const watt=Math.max(0.5,N('sp')), hf=heatFluxMW(ty,turns,core,w,c,watt);
+  const m=hfMeta(hf,$('hf-flavor').value);
   $('hf-val').textContent=Math.round(hf)+' mW/mm²';
   $('hf-val').style.color=m.col;
   $('hf-bar').style.width=m.pct+'%';
   $('hf-bar').style.backgroundColor=m.col;
   $('hf-zone').textContent=m.txt;
-  $('hf-tank-note').textContent=TANK_NOTES[$('hf-tank').value]||'';
+  const tObj=TANKS.find(x=>x.id===$('hf-tank').value)||TANKS[0];
+  $('hf-tank-note').textContent=tObj.name+' ('+tObj.mode+'): '+tObj.rec;
+  lastBuildSummary=(w.d).toFixed(2)+'mm '+MAT[$('wm').value][0]+' ('+(ty==='clap'?'Clapton':ty)+'), '+core+'mm mag, '+f2(turns)+' menet, '+f2(R)+' Ω @ '+watt+' W ('+Math.round(hf)+' mW/mm²)';
 }
 
 function run(){
-  const ty=$('ty').value,core=N('core'),lg=N('lg');
-  const w=getW('w'),c=getW('c');
+  const ty=$('ty').value, core=N('core'), lg=N('lg');
+  const w=getW('w'), c=getW('c');
   ['w','c'].forEach(p=>{
-    const ww=getW(p);$(p+'o').disabled=$(p+'m').value!=='cust';
+    const ww=getW(p); $(p+'o').disabled=$(p+'m').value!=='cust';
     $(p+'i').textContent='Ω/m: '+f2(ww.o)+' · átmérő '+ww.d.toFixed(3)+' mm';
   });
   $('cw').style.display=ty==='clap'?'':'none';
   $('n').disabled=ty==='single'||ty==='clap';
   const tm=$('md').value==='turns';
-  $('ltn').style.display=tm?'':'none';$('ltr').style.display=tm?'none':'';
+  $('ltn').style.display=tm?'':'none'; $('ltr').style.display=tm?'none':'';
   batt();
   const f=t=>calc(ty,t,core,w,c,0,lg);
-  let t,res,html='';
-  if(tm){t=N('tn');res=f(t);}
+  let t, res, html='';
+  if(tm){t=N('tn'); res=f(t);}
   else{
-    const tr=N('tr');let lo=0.25,hi=400;
+    const tr=N('tr'); let lo=0.25, hi=400;
     if(f(lo).R>tr){
       $('out').innerHTML='<span class="bad">A cél ellenállás kisebb, mint a lábak és a legkisebb tekercs. Csökkentsd a lábakat, vagy válassz vékonyabb drótot.</span>';
-      renderHF(ty,N('tn')||6,core,w,c);sweet();return;
+      renderHF(ty,N('tn')||6,core,w,c,0); sweet(); return;
     }
-    for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m).R<tr?lo=m:hi=m;}
-    t=(lo+hi)/2;res=f(t);
-    const tq=Math.round(t*4)/4;
+    for(let i=0;i<60;i++){const m=(lo+hi)/2; f(m).R<tr?lo=m:hi=m;}
+    t=(lo+hi)/2; res=f(t); const tq=Math.round(t*4)/4;
     html+='Pontos menetszám: <span class="big">'+t.toFixed(2)+'</span> · kerekítve <b>'+tq+'</b> menet → '+f2(f(tq).R)+' Ω<br>';
   }
-  const rs=rsafe(),V=N('sv'),I=V/res.R;
+  const rs=rsafe(), V=N('sv'), I=V/res.R;
   html+=(tm?'Ellenállás: <span class="big">'+f2(res.R)+' Ω</span><br>':'');
   html+='Vágott hossz: <b>'+res.core.toFixed(0)+' mm</b> '+(ty==='clap'?'mag + <b>'+res.wrap.toFixed(0)+' mm</b> tekerő huzal':(res.k>1?'/ szál, összesen '+(res.core*res.k).toFixed(0)+' mm ('+res.k+' szál)':''))+'<br>';
   html+='Tekercs hossza kb. '+res.width.toFixed(1)+' mm<br>';
   html+=res.R<rs?'<span class="bad">⚠ Veszélyes: az ellenállás a biztonságos határ ('+f2(rs)+' Ω) alatt van.</span>':'<span class="ok">✓ A biztonságos határ ('+f2(rs)+' Ω) felett van.</span>';
   html+='<br><span class="mut">'+V+' V-on: '+I.toFixed(1)+' A, '+(V*I).toFixed(1)+' W</span>';
   $('out').innerHTML=html;
-  renderHF(ty,t,core,w,c);
+  renderHF(ty,t,core,w,c,res.R);
   sweet();
 }
 
 function sweet(){
-  const ty=$('ty').value,core=N('core'),lg=N('lg');
-  const c=getW('c'),mat=$('wm').value,wo=N('wo');
-  const P=Math.max(0.1,N('sp')),V=N('sv'),tol=N('st')/100,tg=V*V/P,rs=rsafe();
-  const gs=[24,26,28,29,30,32,34,36],ts=[];for(let i=3;i<=14;i++)ts.push(i);
-  let h='<div class="sc"><table><tr><th>AWG \ menet</th>'+ts.map(x=>'<th>'+x+'</th>').join('')+'</tr>',best=[];
+  const ty=$('ty').value, core=N('core'), lg=N('lg'), c=getW('c'), mat=$('wm').value, wo=N('wo');
+  const P=Math.max(0.1,N('sp')), V=N('sv'), tol=N('st')/100, tg=V*V/P, rs=rsafe();
+  $('map-ctx').textContent='Anyag: '+MAT[mat][0]+' · Mag: '+core+' mm · Cél: '+P+' W ('+V+' V, ±'+N('st')+'%)';
+  const gs=[24,26,28,29,30,32,34,36], ts=[]; for(let i=3;i<=14;i++)ts.push(i);
+  let h='<div class="sc"><table><tr><th>AWG \ menet</th>'+ts.map(x=>'<th>'+x+'</th>').join('')+'</tr>', best=[];
   gs.forEach(a=>{
-    const d=awgD(a),w={d,o:mat==='cust'?wo:MAT[mat][1]/(Math.PI*d*d/4)};
+    const d=awgD(a), w={d,o:mat==='cust'?wo:MAT[mat][1]/(Math.PI*d*d/4)};
     h+='<tr><th>'+a+'</th>';
     ts.forEach(t=>{
-      const R=calc(ty,t,core,w,c,0,lg).R,cls=R<rs?'r':(Math.abs(R-tg)<=tg*tol?'g':'');
+      const R=calc(ty,t,core,w,c,0,lg).R, cls=R<rs?'r':(Math.abs(R-tg)<=tg*tol?'g':'');
       const hf=heatFluxMW(ty,t,core,w,c,P);
       if(cls==='g')best.push({a,t,R,hf});
       h+='<td class="'+cls+'" title="'+(V/R).toFixed(1)+' A, '+(V*V/R).toFixed(1)+' W, '+Math.round(hf)+' mW/mm²">'+f2(R)+'</td>';
-    });h+='</tr>';
+    });
+    h+='</tr>';
   });
   h+='</table></div>';
   best.sort((x,y)=>Math.abs(x.R-tg)-Math.abs(y.R-tg));
-  h='Cél: <b>'+f2(tg)+' Ω</b> ('+P+' W, '+V+' V). <span class="mut">Zöld: a sávon belül. Piros: a biztonságos határ alatt. Ráhúzva az áram, a teljesítmény és a Heat Flux látszik.</span>'+h;
-  h+='<div style="margin-top:8px"><b>Legjobb találatok</b> (a fő huzal anyagával és a tekercs típusával):<br>'+
-    (best.slice(0,6).map(b=>b.a+' AWG, '+b.t+' menet → '+f2(b.R)+' Ω, '+(V/b.R).toFixed(1)+' A, '+(V*V/b.R).toFixed(1)+' W ('+Math.round(b.hf)+' mW/mm²)').join('<br>')||'<span class="mut">Nincs találat a sávban, bővítsd a sávot, vagy válts anyagot, magot, típust.</span>')+'</div>';
+  h='Cél: <b>'+f2(tg)+' Ω</b> ('+P+' W, '+V+' V). <span class="mut">Zöld: a sávon belül. Piros: biztonságos határ alatt. Ráhúzva áram, teljesítmény és Heat Flux látszik.</span>'+h;
+  h+='<div style="margin-top:8px"><b>Legjobb találatok:</b><br>'+
+    (best.slice(0,6).map(b=>b.a+' AWG, '+b.t+' menet → '+f2(b.R)+' Ω, '+(V/b.R).toFixed(1)+' A, '+(V*V/b.R).toFixed(1)+' W ('+Math.round(b.hf)+' mW/mm²)').join('<br>')||'<span class="mut">Nincs találat a sávban.</span>')+'</div>';
   $('sw').innerHTML=h;
 }
+
+/* Tank napló (localStorage) */
+const LOG_KEY='tekero_tank_log_v1';
+let tankLog={};
+try{tankLog=JSON.parse(localStorage.getItem(LOG_KEY)||'{}');}catch(e){tankLog={};}
+function saveLog(){try{localStorage.setItem(LOG_KEY,JSON.stringify(tankLog));}catch(e){}}
+
+$('save-to-tank-btn').onclick=()=>{
+  const tid=$('hf-tank').value;
+  tankLog[tid]={build:lastBuildSummary, date:new Date().toISOString().slice(0,10), note:(tankLog[tid]&&tankLog[tid].note)||''};
+  saveLog();
+  $('save-tank-msg').textContent='Elmentve a 3. fülön ('+new Date().toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'})+').';
+  renderTanks();
+};
+
+function renderTanks(){
+  const box=$('tank-cards'); box.textContent='';
+  TANKS.forEach(t=>{
+    const entry=tankLog[t.id]||{};
+    const div=document.createElement('div'); div.className='tank-item';
+    div.innerHTML='<div class="row-flex" style="justify-content:space-between"><strong>'+t.name+'</strong><span class="badge">'+t.status+' · '+t.mode+'</span></div>'+
+      '<div class="mut" style="margin-top:6px">'+t.rec+'</div>'+
+      '<div style="margin-top:8px;font-size:13px"><b>Aktív tekerés:</b> '+(entry.build?entry.build+' <span class="mut">('+entry.date+')</span>':'<span class="mut">még nincs elmentve (az 1. fülön mentheted)</span>')+'</div>';
+    const ta=document.createElement('textarea');
+    ta.placeholder='Liquid / vatta / észrevétel jegyzet ehhez a tankhoz...';
+    ta.value=entry.note||'';
+    ta.style.marginTop='6px';
+    const btnRow=document.createElement('div'); btnRow.className='row-flex'; btnRow.style.marginTop='6px';
+    const saveBtn=document.createElement('button'); saveBtn.type='button'; saveBtn.className='mini sec'; saveBtn.textContent='Jegyzet mentése';
+    saveBtn.onclick=()=>{
+      tankLog[t.id]={build:entry.build||lastBuildSummary, date:entry.date||new Date().toISOString().slice(0,10), note:ta.value};
+      saveLog(); renderTanks();
+    };
+    const selBtn=document.createElement('button'); selBtn.type='button'; selBtn.className='mini sec'; selBtn.textContent='Kiválasztás Heat Fluxban';
+    selBtn.onclick=()=>{$('hf-tank').value=t.id; switchTab('build'); run();};
+    btnRow.append(saveBtn, selBtn);
+    div.append(ta, btnRow);
+    box.append(div);
+  });
+}
+
+const TABS=[['build','tab-build','pane-build'],['map','tab-map','pane-map'],['tanks','tab-tanks','pane-tanks'],['bat','tab-bat','pane-bat']];
+function switchTab(id){
+  TABS.forEach(([k,b,p])=>{
+    $(b).classList.toggle('on',k===id);
+    $(p).hidden=(k!==id);
+  });
+  if(id==='map')sweet();
+  if(id==='tanks')renderTanks();
+}
+TABS.forEach(([k,b])=>$(b).onclick=()=>switchTab(k));
 
 ['w','c'].forEach(p=>{
   $(p+'a').addEventListener('change',()=>{const a=parseFloat($(p+'a').value);if(a){$(p+'d').value=awgD(a).toFixed(3);}run();});
@@ -261,27 +418,28 @@ function sweet(){
 const OHM=['ov','oi','or','op'];
 document.querySelectorAll('input,select').forEach(e=>{
   if(OHM.includes(e.id))return;
-  e.addEventListener('input',run);e.addEventListener('change',run);
+  e.addEventListener('input',run); e.addEventListener('change',run);
 });
 
-/* Ohm */
 const ONAME={ov:'feszültség',oi:'áram',or:'ellenállás',op:'teljesítmény'};
 $('ocalc').onclick=()=>{
-  const v={};OHM.forEach(i=>{const x=parseFloat($(i).value);if(isFinite(x)&&x>0)v[i]=x;});
+  const v={}; OHM.forEach(i=>{const x=parseFloat($(i).value);if(isFinite(x)&&x>0)v[i]=x;});
   const have=OHM.filter(i=>v[i]!==undefined);
   if(have.length<2){$('omsg').textContent='Adj meg legalább két pozitív értéket.';return;}
-  const [a,b]=have;let V,I,R,P;
-  const s=new Set([a,b]);
+  const [a,b]=have; let V,I,R,P; const s=new Set([a,b]);
   if(s.has('ov')&&s.has('oi')){V=v.ov;I=v.oi;R=V/I;P=V*I;}
   else if(s.has('ov')&&s.has('or')){V=v.ov;R=v.or;I=V/R;P=V*I;}
   else if(s.has('ov')&&s.has('op')){V=v.ov;P=v.op;I=P/V;R=V/I;}
   else if(s.has('oi')&&s.has('or')){I=v.oi;R=v.or;V=I*R;P=V*I;}
   else if(s.has('oi')&&s.has('op')){I=v.oi;P=v.op;V=P/I;R=V/I;}
   else{R=v.or;P=v.op;I=Math.sqrt(P/R);V=I*R;}
-  $('ov').value=+V.toFixed(4);$('oi').value=+I.toFixed(4);$('or').value=+R.toFixed(4);$('op').value=+P.toFixed(4);
+  $('ov').value=+V.toFixed(4); $('oi').value=+I.toFixed(4); $('or').value=+R.toFixed(4); $('op').value=+P.toFixed(4);
   $('omsg').textContent=have.length>2?'Több mint két érték volt megadva, az első kettővel számoltam ('+ONAME[a]+', '+ONAME[b]+').':'';
 };
 $('oclr').onclick=()=>{OHM.forEach(i=>$(i).value='');$('omsg').textContent='';};
+
+renderPresets();
+renderTanks();
 run();
 </script>
 </body>
